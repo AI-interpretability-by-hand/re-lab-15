@@ -5,10 +5,6 @@ import argparse
 from random import Random
 
 
-def todo(name):
-    raise NotImplementedError(f"Complete {name} in lab.py · 请在 lab.py 补全 {name}")
-
-
 def dot(a, b):
     return sum(x*y for x, y in zip(a, b, strict=True))
 
@@ -31,8 +27,7 @@ def lab15(rng):
     f = [.9, .8, .7, .6, 0, 0, .3, .1, 0, 0, 0, 0]
     g = [0, 0, 0, 0, .8, .9, 0, 0, 0, 0, 0, 0]
     def audit(w, t=.35):
-        # TODO pred · See README.md for the exercise.
-        pred = todo("pred")
+        pred = [dot([a, b], w) >= t for a, b in zip(f, g)]
         tp = sum(p and word.startswith('a') for p, word in zip(pred, words))
         return dict(tp=tp, fp=sum(pred)-tp, fn=6-tp)
     hits = 0
